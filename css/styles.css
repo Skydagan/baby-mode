@@ -139,12 +139,12 @@ html, body {
 
 .hexagon:before {
     bottom: 100%;
-    border-bottom: 17px solid;
+    border-bottom: 17px solid rgba(255,255,255,0.3);
 }
 
 .hexagon:after {
     top: 100%;
-    border-top: 17px solid;
+    border-top: 17px solid rgba(255,255,255,0.3);
 }
 
 @keyframes float {

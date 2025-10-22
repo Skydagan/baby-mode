@@ -151,11 +151,6 @@ async function doPeriodicSync() {
   console.log('Periodic sync executed');
 }
 
-// Handle app updates
-self.addEventListener('beforeinstallprompt', (event) => {
-  console.log('App install prompt available');
-});
-
 // Error handling
 self.addEventListener('error', (event) => {
   console.error('Service Worker error:', event.error);

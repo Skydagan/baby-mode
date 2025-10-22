@@ -7,14 +7,34 @@ class GestureManager {
         this.touchEndX = 0;
         this.minSwipeDistance = 50;
         this.container = null;
+        this.rippleStyleAdded = false;
         this.init();
     }
 
     init() {
         this.container = document.querySelector('.screen-container');
+        this.addRippleStyles();
         this.setupTouchEvents();
         this.setupElementInteractions();
         this.updateScreenPosition();
+    }
+
+    addRippleStyles() {
+        // Add ripple animation styles once during initialization
+        if (!this.rippleStyleAdded) {
+            const style = document.createElement('style');
+            style.id = 'ripple-animation-styles';
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            this.rippleStyleAdded = true;
+        }
     }
 
     setupTouchEvents() {
@@ -149,18 +169,6 @@ class GestureManager {
         `;
 
         element.appendChild(ripple);
-
-        // Add ripple animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes ripple {
-                to {
-                    transform: scale(4);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(style);
 
         setTimeout(() => {
             ripple.remove();

@@ -12,6 +12,7 @@ class SecurityManager {
         this.disableContextMenu();
         this.preventZoom();
         this.setupParentExit();
+        this.preventFocusLoss();
         this.enterFullscreen();
     }
 
@@ -53,12 +54,6 @@ class SecurityManager {
         // Disable long press on mobile
         document.addEventListener('touchstart', (e) => {
             if (e.touches.length > 1) {
-                e.preventDefault();
-            }
-        });
-
-        document.addEventListener('touchend', (e) => {
-            if (e.touches.length > 0) {
                 e.preventDefault();
             }
         });
